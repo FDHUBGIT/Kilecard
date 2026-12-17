@@ -7,6 +7,9 @@
 **Kilecard** is a card-based game built with **Godot Engine**. Use your cards strategically to overcome obstacles and beat each level!
 
 > **Development Status (`v0.0.4.10`):** This project is currently in active early development. At the moment, there are **2 playable levels** (with Level 1 being the most polished one so far).
+<img width="1917" height="1057" alt="image" src="https://github.com/user-attachments/assets/3d3b0ef2-ca50-4085-b314-0d1988f16a45" />
+<img width="1916" height="1047" alt="image" src="https://github.com/user-attachments/assets/1f8eded5-8e6c-48bf-82ba-2cbb8d7974a6" />
+<img width="1561" height="861" alt="image" src="https://github.com/user-attachments/assets/5f52788a-5256-4707-bf82-822dd2690712" />
 
 ---
 
@@ -18,7 +21,7 @@
 ---
 
 ## 🕹️ Controls
-* **Mouse / Left Click:** Select and play cards *(update this section with your exact keybinds, e.g., WASD / Space / R to restart)*
+* a-d left right 1-2-3-4 select card E use it click select F select in game esc pause
 
 ---
 
@@ -34,6 +37,7 @@
 * **Engine:** Godot 4
 * **Development Workflow:** Built using **VS Code** with **AI Copilot** assistance, alongside community **Godot tutorials**.
 * **Assets:** *(Add credits here if you used external sprites, fonts, or audio)*
+* Ps. is a complety italian game
 
 ---
 
