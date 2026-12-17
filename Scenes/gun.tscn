@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://fqixj5mpmehv"]
+
+[ext_resource type="Texture2D" uid="uid://c621sbpn1n0ne" path="res://Assets/Free/Other/images.png" id="1_nxj5y"]
+
+[node name="Gun" type="Area2D" unique_id=1873191799]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2137324414]
+position = Vector2(-20.75, -83)
+scale = Vector2(0.9194175, 0.57216495)
+texture = ExtResource("1_nxj5y")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=337268942]

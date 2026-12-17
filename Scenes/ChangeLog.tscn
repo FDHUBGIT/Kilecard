@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://d36kn25mcbtx4"]
+
+[ext_resource type="Script" uid="uid://b5kyb6voscsri" path="res://Scenes/change_log.gd" id="1_8mw78"]
+[ext_resource type="Texture2D" uid="uid://b2lr7e8nbn4f7" path="res://Assets/Free/Background/Yellow.png" id="1_iqqv4"]
+[ext_resource type="Texture2D" uid="uid://ct5ds6nkbjux2" path="res://Assets/cooltext520958730501353.png" id="3_8mw78"]
+[ext_resource type="Texture2D" uid="uid://dq1c3udakddme" path="res://Assets/Free/Menu/Buttons/Back.png" id="3_ogy6g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ubfni"]
+bg_color = Color(0.6828526, 0.67359394, 0.36902282, 1)
+
+[sub_resource type="FontFile" id="FontFile_7ut8g"]
+subpixel_positioning = 0
+msdf_pixel_range = 14
+msdf_size = 128
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/30/0/ascent = 0.0
+cache/0/30/0/descent = 0.0
+cache/0/30/0/underline_position = 0.0
+cache/0/30/0/underline_thickness = 0.0
+cache/0/30/0/scale = 1.0
+cache/0/23/0/ascent = 0.0
+cache/0/23/0/descent = 0.0
+cache/0/23/0/underline_position = 0.0
+cache/0/23/0/underline_thickness = 0.0
+cache/0/23/0/scale = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n5h6n"]
+
+[node name="ChangeLog" type="Node" unique_id=1091885972]
+script = ExtResource("1_8mw78")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=895784836]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_iqqv4")
+stretch_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect" unique_id=1543264222]
+texture_filter = 1
+layout_mode = 1
+offset_right = 568.0
+offset_bottom = 220.0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+texture = ExtResource("3_8mw78")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2008991083]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1076746793]
+offset_top = 229.0
+offset_right = 654.0
+offset_bottom = 577.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ubfni")
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel" unique_id=1177534357]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(307, 98)
+theme_override_fonts/font = SubResource("FontFile_7ut8g")
+theme_override_font_sizes/font_size = 23
+text = "KileCard - Aggiornamento 0.0.4.10
+
+- Corretto lo scontro con i funghi: saltandoci sopra li sconfiggi correttamente."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="PreviousVersions" type="Button" parent="CanvasLayer/Panel" unique_id=352760193]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -49.0
+offset_right = 125.0
+offset_bottom = -11.0
+theme_override_font_sizes/font_size = 16
+text = "Changelog precedenti"
+
+[node name="Button" type="Button" parent="." unique_id=176133891]
+texture_filter = 1
+offset_left = 1055.0
+offset_top = 10.0
+offset_right = 1137.0
+offset_bottom = 127.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_n5h6n")
+icon = ExtResource("3_ogy6g")
+flat = true
+expand_icon = true
+
+[connection signal="pressed" from="CanvasLayer/Panel/PreviousVersions" to="." method="_on_previous_versions_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

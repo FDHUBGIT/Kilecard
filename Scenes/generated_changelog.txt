@@ -1,0 +1,3 @@
+KileCard - Aggiornamento 0.0.4.10
+
+- Corretto lo scontro con i funghi: saltandoci sopra li sconfiggi correttamente.

@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://eyv7q6bhvg06"]
+
+[ext_resource type="Script" uid="uid://cwqsa3lkd320" path="res://Scenes/shop.gd" id="1_shop"]
+[ext_resource type="Texture2D" uid="uid://bq0n6jnl8d7vp" path="res://Assets/Free/Main Characters/Ninja Frog/Idle (32x32).png" id="2_npc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npc"]
+atlas = ExtResource("2_npc")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_shop"]
+radius = 145.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shop"]
+bg_color = Color(0.12, 0.09, 0.07, 0.98)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.7, 0.48, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="LifeShop" type="Area2D" unique_id=1810966659]
+process_mode = 3
+collision_layer = 0
+script = ExtResource("1_shop")
+
+[node name="Vendor" type="Sprite2D" parent="." unique_id=2083064656]
+position = Vector2(0, -48)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_npc")
+
+[node name="Sign" type="Label" parent="." unique_id=1012733057]
+offset_left = -90.0
+offset_top = -158.0
+offset_right = 90.0
+offset_bottom = -112.0
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "LIFE SHOP
+3 POINTS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Prompt" type="Label" parent="." unique_id=1885291534]
+visible = false
+offset_left = -150.0
+offset_top = -220.0
+offset_right = 150.0
+offset_bottom = -188.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1095431692]
+shape = SubResource("CircleShape2D_shop")
+
+[node name="ShopUI" type="CanvasLayer" parent="." unique_id=957465543]
+process_mode = 3
+layer = 10
+
+[node name="Overlay" type="Control" parent="ShopUI" unique_id=1850379850]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="ShopUI/Overlay" unique_id=1500398107]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Panel" type="Panel" parent="ShopUI/Overlay" unique_id=1793930253]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -210.0
+offset_right = 260.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_shop")
+
+[node name="Title" type="Label" parent="ShopUI/Overlay/Panel" unique_id=1204619648]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 500.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 34
+text = "Life Shop"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Description" type="Label" parent="ShopUI/Overlay/Panel" unique_id=1936029925]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 80.0
+offset_right = 490.0
+offset_bottom = 125.0
+theme_override_font_sizes/font_size = 20
+text = "Buy an extra life for 3 points."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Status" type="Label" parent="ShopUI/Overlay/Panel" unique_id=2141526653]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 135.0
+offset_right = 490.0
+offset_bottom = 185.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BuyButton" type="Button" parent="ShopUI/Overlay/Panel" unique_id=78441351]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 210.0
+offset_right = 440.0
+offset_bottom = 270.0
+theme_override_font_sizes/font_size = 22
+
+[node name="CloseButton" type="Button" parent="ShopUI/Overlay/Panel" unique_id=1242780317]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 295.0
+offset_right = 370.0
+offset_bottom = 350.0
+theme_override_font_sizes/font_size = 20
+text = "Close"
+
+[node name="Hint" type="Label" parent="ShopUI/Overlay/Panel" unique_id=1797219045]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 360.0
+offset_right = 490.0
+offset_bottom = 400.0
+theme_override_font_sizes/font_size = 16
+text = "Press F or Escape to close"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="pressed" from="ShopUI/Overlay/Panel/BuyButton" to="." method="_on_buy_pressed"]
+[connection signal="pressed" from="ShopUI/Overlay/Panel/CloseButton" to="." method="_on_close_pressed"]

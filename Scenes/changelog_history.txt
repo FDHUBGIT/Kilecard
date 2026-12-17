@@ -1,0 +1,15 @@
+KileCard - Aggiornamento 0.0.4
+
+- Aggiunti i controlli touch per muoversi, saltare e mettere in pausa il gioco su smartphone.
+- Aggiunta l'interazione con il negozio dai controlli touch.
+
+KileCard - Aggiornamento 0.0.3
+
+- Aggiunto l'inventario con quattro slot e la carta piattaforma, selezionabile con i tasti 1-4 e usabile con E.
+- La carta piattaforma ha tre utilizzi per livello e permette una sola piattaforma attiva alla volta.
+- Aggiunto il negozio, dove si può acquistare una vita extra.
+
+KileCard - Aggiornamento 0.0.2
+
+- Migliorati movimento, salti, nemici, danni e pausa per rendere il gioco giocabile.
+- Aggiunte piattaforme temporanee e il doppio salto.

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b11cr53h3urph"]
+
+[ext_resource type="Script" uid="uid://bobjwyhwo7b5t" path="res://Scenes/piattaforma_temporanea.gd" id="1_51op2"]
+[ext_resource type="Texture2D" uid="uid://dv6wfnk61ixwo" path="res://Assets/Free/Terrain/Terrain (16x16).png" id="1_64jnm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y5fic"]
+size = Vector2(48, 6)
+
+[node name="Piattaforma Temporanea" type="StaticBody2D" unique_id=1096104007]
+script = ExtResource("1_51op2")
+
+[node name="TileSprite" type="Sprite2D" parent="." unique_id=613052600]
+texture_filter = 1
+texture = ExtResource("1_64jnm")
+region_enabled = true
+region_rect = Rect2(271.80533, 15.897013, 48.19467, 5.276802)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=886205642]
+shape = SubResource("RectangleShape2D_y5fic")
+
+[node name="Timer" type="Timer" parent="." unique_id=257403926]

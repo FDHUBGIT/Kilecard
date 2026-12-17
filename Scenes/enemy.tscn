@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dyn3gooyaf35t"]
+
+[ext_resource type="Script" uid="uid://dr8b7wg7pg24w" path="res://Scenes/enemy.gd" id="1_1f0kj"]
+[ext_resource type="Texture2D" uid="uid://fu2fcy3ugdvd" path="res://Assets/Free/Mushroom/Mushroom with VFX/Mushroom-Idle.png" id="1_hghv2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2h8qs"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rpty4"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jj8j"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06um6"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(240, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubfni"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(320, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ug0sv"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(400, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wsr5"]
+atlas = ExtResource("1_hghv2")
+region = Rect2(480, 0, 80, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n5h6n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2h8qs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rpty4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jj8j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06um6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ubfni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ug0sv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wsr5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y5fic"]
+radius = 32.01562
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n5h6n"]
+radius = 34.713108
+
+[node name="Enemy" type="RigidBody2D" unique_id=1377972600]
+script = ExtResource("1_1f0kj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=531618289]
+texture_filter = 1
+scale = Vector2(2.2124999, 1.9375)
+sprite_frames = SubResource("SpriteFrames_n5h6n")
+autoplay = "default"
+frame_progress = 0.6104108
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=141936609]
+position = Vector2(2, 28)
+shape = SubResource("CircleShape2D_y5fic")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1674043564]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=909048105]
+position = Vector2(1, 28)
+rotation = 3.1415927
+shape = SubResource("CircleShape2D_n5h6n")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
